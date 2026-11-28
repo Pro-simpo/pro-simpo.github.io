@@ -751,7 +751,8 @@ window.PORTFOLIO_DATA = {
           {
             "type": "image",
             "src": "img/macc.jpg",
-            "alt": "MACC 2026 Morocco Academia Cyber Competition"
+            "alt": "MACC 2026 Morocco Academia Cyber Competition",
+            "overview": true
           }
         ]
       }
