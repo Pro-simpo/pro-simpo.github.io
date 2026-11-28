@@ -6,7 +6,7 @@ import { createEstimator, humanDuration } from '../lib/strength.js';
 import { passwords, names } from '../data/common.js';
 import { available } from '../data/manifest.js';
 import { t, tn, fmt, getLang } from '../lib/i18n.js';
-import { h, icon, clear, copyText, saveBlob } from '../lib/dom.js';
+import { h, icon, clear, copyText, saveBlob, NO_FILL } from '../lib/dom.js';
 
 export const strings = {
   en: {
@@ -140,9 +140,9 @@ export async function mount(root) {
   /* éléments conservés entre deux rendus (le texte tapé ne doit pas disparaître) */
   const fileInput = h('input', { type: 'file', class: 'sr', tabindex: '-1' });
   const textarea = h('textarea', { class: 'tb-textarea', id: 'cbText', rows: '5', spellcheck: 'false' });
-  const password = h('input', { class: 'tb-input mono', id: 'cbPassword', type: 'password', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '512' });
+  const password = h('input', { class: 'tb-input mono', id: 'cbPassword', type: 'password', ...NO_FILL, autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '512' });
   /* second champ : une faute de frappe dans un mot de passe masqué rendrait le fichier irrécupérable */
-  const confirm = h('input', { class: 'tb-input mono', id: 'cbConfirm', type: 'password', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '512' });
+  const confirm = h('input', { class: 'tb-input mono', id: 'cbConfirm', type: 'password', ...NO_FILL, autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '512' });
   const confirmBox = h('div', { class: 'tb-stack' }, h('label', { class: 'tb-label', for: 'cbConfirm', i18n: 'cb.confirm' }), confirm);
   const gauge = h('div', { class: 'tb-stack cb-gauge' });
   const showBtn = h('button', { class: 'tb-btn ghost small', type: 'button', 'aria-pressed': 'false' });

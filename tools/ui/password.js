@@ -4,7 +4,7 @@ import { available } from '../data/manifest.js';
 import { pwnedCount } from '../lib/pwned.js';
 import { passwords, names } from '../data/common.js';
 import { t, tn, fmt } from '../lib/i18n.js';
-import { h, icon, clear, debounce } from '../lib/dom.js';
+import { h, icon, clear, debounce, NO_FILL } from '../lib/dom.js';
 
 export const strings = {
   en: {
@@ -214,7 +214,7 @@ export async function mount(root) {
 
   const input = h('input', {
     class: 'tb-input mono', id: 'pwInput', type: 'password', i18nPh: 'pw.ph',
-    autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '512'
+    ...NO_FILL, autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '512'
   });
   const showBtn = h('button', { class: 'tb-btn ghost small', type: 'button', 'aria-pressed': 'false' });
   const personal = h('input', { class: 'tb-input', id: 'pwPersonal', type: 'text', i18nPh: 'pw.personalPh', autocomplete: 'off', spellcheck: 'false' });

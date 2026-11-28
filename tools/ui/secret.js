@@ -3,7 +3,7 @@
 import { generateKey, encryptSecret, decryptSecret, buildLink, parseLink, wrapWithPassword, needsPassword, unwrapWithPassword, packAttachment, unpackAttachment, MAX_ATTACHMENT } from '../lib/secret-box.js';
 import { rpc, hasServer, ApiError } from '../lib/api.js';
 import { t, fmt, tn } from '../lib/i18n.js';
-import { h, icon, clear, copyText } from '../lib/dom.js';
+import { h, icon, clear, copyText, NO_FILL } from '../lib/dom.js';
 
 export const strings = {
   en: {
@@ -105,7 +105,7 @@ function mountCreate(root) {
   const counter = h('p', { class: 'tb-hint sc-count' });
   const expiry = h('select', { class: 'tb-input', id: 'scExpiry' }, ['1', '24', '72', '168'].map(v => h('option', { value: v, i18n: 'sc.exp.' + v, selected: v === '24' })));
   const views = h('select', { class: 'tb-input', id: 'scViews' }, ['1', '2', '3', '5'].map(v => h('option', { value: v, text: tn('sc.views', +v), selected: v === '1' })));
-  const pw = h('input', { class: 'tb-input mono', id: 'scPw', type: 'password', autocomplete: 'new-password', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '256', i18nPh: 'sc.pwPh' });
+  const pw = h('input', { class: 'tb-input mono', id: 'scPw', type: 'password', ...NO_FILL, autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '256', i18nPh: 'sc.pwPh' });
   const pwShow = h('button', { class: 'tb-btn ghost small', type: 'button', 'aria-pressed': 'false', i18n: 'sc.pwShow' });
   pwShow.addEventListener('click', () => { const on = pw.type === 'password'; pw.type = on ? 'text' : 'password'; pwShow.setAttribute('aria-pressed', String(on)); pwShow.textContent = t(on ? 'sc.pwHide' : 'sc.pwShow'); pw.focus(); });
   const kb = n => fmt(Math.max(1, Math.round(n / 1024))) + ' Ko';
@@ -221,7 +221,7 @@ async function mountRead(root, link) {
   const state = { phase: 'ask', text: '', left: null, error: null, wrapped: null, badPw: false, file: null, fileUrl: null };
   /* le message déchiffré peut porter un petit fichier : on sépare le texte et le fichier, proposé au téléchargement */
   const open = plain => { const u = unpackAttachment(plain); state.text = u.text; state.file = u.file; if (u.file) state.fileUrl = URL.createObjectURL(new Blob([u.file.bytes], { type: 'application/octet-stream' })); };
-  const pwField = h('input', { class: 'tb-input mono', id: 'scReadPw', type: 'password', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '256' });
+  const pwField = h('input', { class: 'tb-input mono', id: 'scReadPw', type: 'password', ...NO_FILL, autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', maxlength: '256' });
   async function unlock() {
     if (!pwField.value || state.phase === 'opening') return;
     state.phase = 'opening'; paint();

@@ -8,6 +8,11 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
  * - i18n / i18nHtml / i18nPh / i18nAria / i18nTitle : texte traduit, mis à jour au changement de langue
  * - toute autre clé devient un attribut ; les clés "on..." deviennent des écouteurs
  */
+/* Champs de mot de passe des outils : le navigateur ne doit pas y glisser un identifiant enregistré pour ce site
+   (il ignore autocomplete="off" sur un mot de passe, mais respecte "new-password"). Les autres attributs disent la même chose
+   aux gestionnaires de mots de passe les plus courants. */
+export const NO_FILL = { autocomplete: 'new-password', 'data-lpignore': 'true', 'data-1p-ignore': 'true', 'data-bwignore': 'true', 'data-form-type': 'other' };
+
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   if (props) {
