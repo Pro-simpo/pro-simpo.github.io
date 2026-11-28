@@ -2866,7 +2866,23 @@ window.PORTFOLIO_DATA = {
       "ct-cv-en": "CV (English)",
       "ct-status-ok": "Message sent! I will reply within 24 hours.",
       "ct-status-error": "Sending failed. Please contact me directly by email.",
-      "ct-status-network": "Connection error. Please try again later."
+      "ct-status-network": "Connection error. Please try again later.",
+      "nav-tools": "Tools",
+      "hero-cta-tools": "Free tools",
+      "try-tag": "// try it live",
+      "try-go": "Test",
+      "try-q-spoof": "Can anyone send e-mails in your company’s name?",
+      "try-ph-spoof": "your-company.com",
+      "try-q-site": "Does your website have the basic protections?",
+      "try-ph-site": "your-site.com",
+      "try-q-link": "Is the link you just received safe?",
+      "try-ph-link": "paste the link here",
+      "try-m-spoof": "E-mail domain",
+      "try-m-site": "Website",
+      "try-m-link": "Link",
+      "try-free": "free, no account",
+      "pill-text": "18 free tools",
+      "pill-close": "Hide"
     },
     "fr": {
       "nav-home": "Accueil",
@@ -2925,7 +2941,23 @@ window.PORTFOLIO_DATA = {
       "ct-cv-en": "CV anglais",
       "ct-status-ok": "Message envoyé ! Je vous répondrai sous 24 h.",
       "ct-status-error": "Erreur lors de l'envoi. Contactez-moi directement par e-mail.",
-      "ct-status-network": "Erreur de connexion. Réessayez plus tard."
+      "ct-status-network": "Erreur de connexion. Réessayez plus tard.",
+      "nav-tools": "Outils",
+      "hero-cta-tools": "Outils gratuits",
+      "try-tag": "// essayez en direct",
+      "try-go": "Tester",
+      "try-q-spoof": "Peut-on envoyer des e-mails au nom de votre entreprise ?",
+      "try-ph-spoof": "votre-entreprise.com",
+      "try-q-site": "Votre site a-t-il les protections de base ?",
+      "try-ph-site": "votre-site.com",
+      "try-q-link": "Le lien que vous venez de recevoir est-il sûr ?",
+      "try-ph-link": "collez le lien ici",
+      "try-m-spoof": "Domaine d’e-mail",
+      "try-m-site": "Site web",
+      "try-m-link": "Lien",
+      "try-free": "gratuit, sans compte",
+      "pill-text": "18 outils gratuits",
+      "pill-close": "Masquer"
     }
   }
 };

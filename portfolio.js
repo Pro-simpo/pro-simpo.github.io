@@ -176,8 +176,10 @@ bouttons.forEach(button => {
     });
 
     button.addEventListener('click', function(e) {
+        var href = this.getAttribute('href') || '';
+        if (href.charAt(0) !== '#') return;   // lien vers une autre page (boîte à outils) : navigation normale
         e.preventDefault();
-        var targetSection = document.querySelector(this.getAttribute('href'));
+        var targetSection = document.querySelector(href);
         targetSection.scrollIntoView({
             behavior: SCROLL_BEHAVIOR,
             block: 'start'
@@ -429,7 +431,7 @@ document.addEventListener('DOMContentLoaded', function() {
         processNode(element);
     });
 
-    // Contact canvas — grille perspective + onde (Claude Design hero)
+    // Contact canvas — grille perspective + onde
     const ctCanvas = document.getElementById('ctCanvas');
     if (ctCanvas) {
         const ctx2d = ctCanvas.getContext('2d');
@@ -966,4 +968,95 @@ document.addEventListener('DOMContentLoaded', function() {
         if (v === undefined) v = t.en[key];
         return v === undefined ? '' : String(v).replace(/<[^>]+>/g, '');
     };
+})();
+/* ── Accueil : essai en direct d'un outil, et pastille de la boîte à outils ─────────── */
+(function () {
+    var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var txt = function (key) { return window._i18n ? window._i18n(key) : ''; };
+
+    /* Carte « essayez en direct » : trois questions qui tournent tant que le visiteur n'a touché à rien. */
+    var form = document.getElementById('heroTry');
+    if (form) {
+        var input = document.getElementById('heroTryInput');
+        var question = document.getElementById('heroTryQ');
+        var modes = Array.prototype.slice.call(form.querySelectorAll('.hero-try-mode'));
+        var ORDER = ['spoof', 'site', 'link'];
+        var TOOL = { spoof: 'spoof', site: 'sitecheck', link: 'link' };
+        var current = 'spoof', touched = false, timer = null;
+        var stop = function () { touched = true; if (timer) { clearInterval(timer); timer = null; } };
+        var setMode = function (mode) {
+            current = mode;
+            /* les attributs data-i18n suivent le mode : un changement de langue retombe sur la bonne question */
+            question.setAttribute('data-i18n', 'try-q-' + mode);
+            input.setAttribute('data-i18n-ph', 'try-ph-' + mode);
+            var q = txt('try-q-' + mode), ph = txt('try-ph-' + mode);
+            if (q) question.textContent = q;
+            if (ph) input.placeholder = ph;
+            question.classList.remove('swap'); void question.offsetWidth; question.classList.add('swap');
+            modes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode)); });
+        };
+        modes.forEach(function (b) {
+            b.addEventListener('click', function () { stop(); setMode(b.getAttribute('data-mode')); input.focus(); });
+        });
+        input.addEventListener('focus', stop);
+        input.addEventListener('input', stop);
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var value = input.value.trim();
+            if (!value) {
+                form.classList.remove('nudge'); void form.offsetWidth; form.classList.add('nudge');
+                input.focus();
+                return;
+            }
+            /* ce qui est tapé voyage après le « # » : le navigateur ne l'envoie à aucun serveur, et la mesure d'audience ne le lit pas */
+            var packed = encodeURIComponent(value);
+            /* l'outil « lien » décode une seconde fois ce qu'il reçoit : double codage pour qu'un lien contenant des « % » arrive intact */
+            if (current === 'link') packed = encodeURIComponent(packed);
+            window.location.href = 'tools.html#' + TOOL[current] + '/' + packed;
+        });
+        if (!calm) {
+            timer = setInterval(function () {
+                if (touched || document.hidden || input.value) return;
+                setMode(ORDER[(ORDER.indexOf(current) + 1) % ORDER.length]);
+            }, 5200);
+        }
+    }
+
+    /* Pastille : apparaît après le chargement, se balance une fois, puis une seconde fois quand on quitte l'accueil. */
+    var pill = document.getElementById('toolsPill');
+    if (pill) {
+        var closed = false;
+        try { closed = localStorage.getItem('toolsPillClosed') === '1'; } catch (e) { /* stockage refusé */ }
+        if (!closed) {
+            /* La pastille ne recouvre jamais la carte d'essai ni le formulaire de contact : elle s'efface tant que l'un des deux est à l'écran. */
+            var ready = false, off = false, wiggled = false, hidden = { card: false, foot: false };
+            pill.addEventListener('animationend', function () { pill.classList.remove('wiggle'); });
+            var update = function () {
+                var on = ready && !off && !hidden.card && !hidden.foot;
+                pill.classList.toggle('is-on', on);
+                if (on && !wiggled && !calm) {
+                    /* un seul balancement, à la première apparition */
+                    wiggled = true;
+                    setTimeout(function () { if (pill.classList.contains('is-on')) pill.classList.add('wiggle'); }, 900);
+                }
+            };
+            var show = function () { setTimeout(function () { ready = true; update(); }, 1200); };
+            if (document.readyState === 'complete') show(); else window.addEventListener('load', show);
+            document.getElementById('toolsPillClose').addEventListener('click', function () {
+                off = true; update();
+                try { localStorage.setItem('toolsPillClosed', '1'); } catch (e) { /* stockage refusé */ }
+            });
+            if ('IntersectionObserver' in window) {
+                var watch = function (el, name, threshold) {
+                    if (!el) return;
+                    new IntersectionObserver(function (entries) {
+                        hidden[name] = !!(entries[0] && entries[0].isIntersecting);
+                        update();
+                    }, { threshold: threshold }).observe(el);
+                };
+                watch(document.getElementById('heroTry'), 'card', 0);
+                watch(document.getElementById('pageContact'), 'foot', 0.25);
+            }
+        }
+    }
 })();

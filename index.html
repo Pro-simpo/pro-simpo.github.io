@@ -100,7 +100,8 @@
 				<li><a class="nav-button button2 adec" href="#pageExperience" data-i18n="nav-experience">Experience</a></li>
 				<li><a class="nav-button button2 adec" href="#pageServices" data-i18n="nav-services">Services</a></li>
 				<li><a class="nav-button button2 adec" href="#pagePortfolio" data-i18n="nav-portfolio">Portfolio</a></li>
-				<li><a class="nav-button adec" href="#pageContact" data-i18n="nav-contacts">Contacts</a></li>
+				<li><a class="nav-button button2 adec" href="#pageContact" data-i18n="nav-contacts">Contacts</a></li>
+				<li><a class="nav-button adec" href="tools.html" data-i18n="nav-tools">Tools</a></li>
 			</ul>
 		</nav>
 		<div id="progress-bar"></div>
@@ -120,6 +121,7 @@
 			<li><a class="nav-button adec" href="#pageServices" data-i18n="nav-services">Services</a></li>
 			<li><a class="nav-button adec" href="#pagePortfolio" data-i18n="nav-portfolio">Portfolio</a></li>
 			<li><a class="nav-button adec" href="#pageContact" data-i18n="nav-contacts">Contacts</a></li>
+			<li><a class="nav-button adec" href="tools.html" data-i18n="nav-tools">Tools</a></li>
 		</ul>
 	</div>
 	<div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -190,6 +192,7 @@
 					<div class="hero-cta">
 						<a href="#pagePortfolio" class="btn-hero btn-hero-pri"><span data-i18n="hero-cta-pri">View my projects</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></a>
 						<a href="#pageContact" class="btn-hero btn-hero-ghost" data-i18n="hero-cta-ghost">Contact me</a>
+						<a href="tools.html" class="btn-hero btn-hero-ghost" data-i18n="hero-cta-tools">Free tools</a>
 					</div>
 				</div>
 				<div class="photo-stage">
@@ -206,6 +209,20 @@
 						</div>
 					</div>
 				</div>
+				<form class="hero-try" id="heroTry" action="tools.html" novalidate>
+					<div class="hero-try-head"><span class="hero-try-tag" data-i18n="try-tag">// try it live</span><span class="hero-try-free" data-i18n="try-free">free, no account</span></div>
+					<label class="hero-try-q" id="heroTryQ" for="heroTryInput" data-i18n="try-q-spoof">Can anyone send e-mails in your company's name?</label>
+					<div class="hero-try-row">
+						<span class="pmt" aria-hidden="true">&gt;</span>
+						<input class="hero-try-input" id="heroTryInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url" maxlength="300" data-i18n-ph="try-ph-spoof" placeholder="your-company.com">
+						<button class="hero-try-go" type="submit" data-i18n="try-go">Test</button>
+					</div>
+					<div class="hero-try-modes">
+						<button class="hero-try-mode" type="button" data-mode="spoof" aria-pressed="true" data-i18n="try-m-spoof">E-mail domain</button>
+						<button class="hero-try-mode" type="button" data-mode="site" aria-pressed="false" data-i18n="try-m-site">Website</button>
+						<button class="hero-try-mode" type="button" data-mode="link" aria-pressed="false" data-i18n="try-m-link">Link</button>
+					</div>
+				</form>
 			</div>
 
 			<!-- ── Scroll indicator ──────────────────────────── -->
@@ -472,6 +489,10 @@
 			</div>
 		</footer>
 	</section>
+</div>
+<div class="tools-pill" id="toolsPill">
+	<a href="tools.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.7-8.7z"/><path d="M14.7 6.3L18 3"/></svg><span data-i18n="pill-text">18 free tools</span></a>
+	<button class="tools-pill-x" id="toolsPillClose" type="button"><span aria-hidden="true">&times;</span><span class="tools-pill-vh" data-i18n="pill-close">Hide</span></button>
 </div>
 <script src="portfolio-data.js"></script>
 <script>

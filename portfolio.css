@@ -1812,7 +1812,7 @@ footer{
 }
 
 /* ================================================
-   CERTIFICATES — Claude Design layout
+   CERTIFICATES
    ================================================ */
 
 
@@ -2038,7 +2038,7 @@ footer{
 }
 
 /* ================================================
-   EXPERIENCE — Timeline (Claude Design layout)
+   EXPERIENCE — Timeline
    ================================================ */
 
 
@@ -2205,7 +2205,7 @@ footer{
 }
 
 /* ================================================
-   CONTACT — Claude Design (dark + light)
+   CONTACT (dark + light)
    ================================================ */
 
 :root[data-theme="dark"] {
@@ -3803,4 +3803,158 @@ html:not([lang="fr"]) .pt-det .lang-fr { display: none !important; }
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}
+}
+
+/* Menu a neuf entrees (lien vers la boite a outils) : sur tablette, on resserre pour que tout tienne sur une ligne */
+#ul2 a { white-space: nowrap; }
+@media (min-width: 741px) and (max-width: 980px) {
+	#ul2 { gap: 1.2%; font-size: 0.54em; padding-right: 0.8%; }
+}
+/* ── Accueil : carte « essayez en direct » sous la photo ───────────────────────── */
+@media (min-width: 1025px) {
+	.hero-grid { row-gap: 22px; }
+	.hero-text { grid-column: 1; grid-row: 1 / span 2; }
+	.photo-stage { grid-column: 2; grid-row: 1; align-self: end; }
+	.hero-try { grid-column: 2; grid-row: 2; align-self: start; }
+}
+/* L'accueil fait exactement la hauteur de l'écran : sur un écran bas, on resserre pour que la carte ne soit jamais coupée. */
+@media (min-width: 1025px) and (max-height: 799px) {
+	.hero-grid { padding: 96px 28px 36px; row-gap: 16px; }
+}
+@media (min-width: 1025px) and (max-height: 699px) {
+	.hero-grid { padding: 84px 28px 24px; row-gap: 12px; }
+	.photo-frame { width: 264px; height: 332px; }
+	.photo-aura { width: 300px; height: 370px; }
+	.hero-try { gap: 8px; padding: 10px 14px; }
+}
+@media (min-width: 1025px) and (max-height: 559px) {
+	.hero-try { display: none; }
+	.photo-stage { align-self: center; grid-row: 1 / span 2; }
+}
+.hero-try {
+	justify-self: center;
+	width: 100%;
+	max-width: 380px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px 16px 12px;
+	text-align: left;
+	background: rgba(8, 20, 34, 0.6);
+	border: 1px solid var(--h-border);
+	border-radius: 10px;
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+}
+.hero-try-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.hero-try-tag {
+	font: 600 11px 'Courier New', monospace;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--h-accent-light);
+}
+.hero-try-free { font: 11px 'Courier New', monospace; color: var(--h-text-dim); }
+.hero-try-q {
+	color: var(--h-text);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.35;
+	min-height: 2.7em;
+	display: flex;
+	align-items: center;
+}
+.hero-try-q.swap { animation: heroTrySwap .45s ease 1; }
+@keyframes heroTrySwap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.hero-try-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 4px 4px 10px;
+	background: rgba(0, 0, 0, 0.28);
+	border: 1px solid var(--h-border);
+	border-radius: 8px;
+	transition: border-color .18s, box-shadow .18s;
+}
+.hero-try-row:focus-within { border-color: var(--h-accent-light); box-shadow: 0 0 0 3px rgba(2, 136, 209, 0.25); }
+.hero-try-row .pmt { flex: none; }
+.hero-try-input {
+	flex: 1;
+	min-width: 0;
+	padding: 8px 0;
+	background: transparent;
+	border: 0;
+	outline: 0;
+	color: var(--h-text);
+	font: 14px 'Courier New', monospace;
+}
+.hero-try-input::placeholder { color: var(--h-text-dim); opacity: .85; }
+.hero-try-go {
+	flex: none;
+	padding: 9px 14px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--h-accent-grad);
+	color: #fff;
+	font: 600 12px 'Courier New', monospace;
+	letter-spacing: .05em;
+	cursor: pointer;
+	transition: transform .18s, box-shadow .18s;
+}
+.hero-try-go:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(2, 136, 209, 0.45); }
+.hero-try-go:focus-visible, .hero-try-mode:focus-visible { outline: 2px solid var(--h-accent-light); outline-offset: 2px; }
+.hero-try-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.hero-try-mode {
+	padding: 4px 9px;
+	background: transparent;
+	border: 1px solid var(--h-border);
+	border-radius: 6px;
+	color: var(--h-text-dim);
+	font: 11px 'Courier New', monospace;
+	cursor: pointer;
+	transition: background .18s, color .18s, border-color .18s;
+}
+.hero-try-mode:hover { color: var(--h-text); }
+.hero-try-mode[aria-pressed="true"] { background: rgba(2, 136, 209, 0.22); border-color: var(--h-accent-light); color: var(--h-text); }
+.hero-try.nudge .hero-try-row { animation: heroTryNudge .4s ease 1; }
+@keyframes heroTryNudge { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* ── Pastille « outils gratuits » : inclinée, se balance une fois, se ferme ───────── */
+.tools-pill {
+	position: fixed;
+	right: 18px;
+	bottom: 18px;
+	z-index: 190;
+	display: flex;
+	align-items: stretch;
+	background: #0288d1;
+	color: #fff;
+	border-radius: 6px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+	font: 700 13px 'Courier New', monospace;
+	letter-spacing: .04em;
+	transform: rotate(-4deg);
+	transform-origin: 80% 60%;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .4s ease, visibility .4s, transform .2s ease;
+}
+.tools-pill.is-on { opacity: 1; visibility: visible; }
+.tools-pill.is-on:hover { transform: rotate(0deg) translateY(-2px); }
+.tools-pill a { display: flex; align-items: center; gap: 8px; padding: 10px 4px 10px 14px; color: #fff; text-decoration: none; }
+.tools-pill a:focus-visible, .tools-pill-x:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.tools-pill-x { padding: 0 11px 0 6px; background: transparent; border: 0; color: rgba(255, 255, 255, 0.85); font-size: 17px; line-height: 1; cursor: pointer; }
+.tools-pill-x:hover { color: #fff; }
+.tools-pill-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tools-pill.wiggle { animation: toolsPillWiggle .95s ease-in-out 1; }
+@keyframes toolsPillWiggle {
+	0%, 100% { transform: rotate(-4deg); }
+	15% { transform: rotate(-11deg) scale(1.06); }
+	35% { transform: rotate(4deg) scale(1.08); }
+	55% { transform: rotate(-8deg) scale(1.05); }
+	75% { transform: rotate(-1deg) scale(1.02); }
+}
+@media (max-width: 600px) {
+	.tools-pill { right: 12px; bottom: 12px; font-size: 12px; }
+	.tools-pill a { padding: 9px 2px 9px 12px; }
 }
