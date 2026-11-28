@@ -3958,3 +3958,32 @@ html:not([lang="fr"]) .pt-det .lang-fr { display: none !important; }
 	.tools-pill { right: 12px; bottom: 12px; font-size: 12px; }
 	.tools-pill a { padding: 9px 2px 9px 12px; }
 }
+/* ── Accueil : lisibilité des textes sur l'image de fond (début) ── */
+/* L'image de fond a des zones claires. Selon la taille de l'écran, un texte peut tomber dessus et devenir illisible.
+   Chaque texte reçoit donc soit un voile sombre derrière lui, soit son propre fond, et une couleur assez claire.
+   Contrôle : .claude/outillage/contraste-accueil.py (contraste mesuré sur le fond réel, à plusieurs tailles d'écran). */
+.hero-text { position: relative; }
+.hero-text::before {
+	content: '';
+	position: absolute;
+	inset: -56px -72px;
+	z-index: -1;
+	border-radius: 56px;
+	background: rgba(6, 14, 26, 0.46);
+	filter: blur(32px);
+	pointer-events: none;
+}
+.hero-status { color: var(--h-text); background: rgba(8, 20, 34, 0.66); }
+.hero-intro { color: #b9cbd8; }
+.hero-bio { color: #c3d3de; }
+.pmt { color: var(--h-accent-light); }
+.chip { background: rgba(6, 26, 46, 0.62); color: #dbe7ef; }
+.btn-hero-ghost { background: rgba(8, 20, 34, 0.45); }
+.btn-hero-ghost:hover { background: rgba(2, 136, 209, 0.24); }
+.scroll-label { color: #c8dce8; text-shadow: 0 1px 3px rgba(4, 10, 18, 0.8); }
+.photo-cap { color: var(--h-accent-light); background: rgba(0, 0, 0, 0.72); }
+.hero-try-mode { color: #b9cbd8; }
+@media (max-width: 1024px) {
+	.hero-text::before { inset: -40px -24px; border-radius: 32px; filter: blur(22px); }
+}
+/* ── Accueil : lisibilité des textes sur l'image de fond (fin) ── */
